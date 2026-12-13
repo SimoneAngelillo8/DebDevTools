@@ -1,0 +1,102 @@
+Controllo la documentazione ufficiale aggiornata prima di scrivere i comandi.
+
+# Guida: installare Claude Code su Debian/Ubuntu e derivate
+
+Questa guida riguarda **Claude Code**, l'assistente da terminale. Per la chat normale basta il browser su claude.ai.
+
+## Requisiti
+
+- Ubuntu 20.04+ o Debian 10+, 4 GB+ di RAM, processore x64 o ARM64, connessione internet.
+- Serve un account Pro, Max, Team, Enterprise o Console. Il piano gratuito di Claude.ai non include Claude Code.
+
+## Passaggi
+
+**1. Aggiorna il sistema e installa curl**
+```bash
+sudo apt update && sudo apt install -y curl
+```
+
+**2. Esegui l'installer ufficiale**
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+**3. Controlla che `~/.local/bin` sia nel PATH**, dove l'installer crea il comando `claude`. Se il comando non viene trovato:
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+**4. Verifica l'installazione**
+```bash
+claude --version
+claude doctor
+```
+Se funziona, viene stampato un numero di versione, mentre `claude doctor` fa una diagnosi più dettagliata.
+
+**5. Avvia e accedi**
+```bash
+cd /percorso/del/tuo/progetto
+claude
+```
+Al primo avvio segui le istruzioni nel browser per effettuare il login.
+
+## Extra
+
+- **Versione stabile:** `curl -fsSL https://claude.ai/install.sh | bash -s stable`
+- **Versione specifica:** `curl -fsSL https://claude.ai/install.sh | bash -s 2.1.89`
+- **Aggiornamenti:** le installazioni native si aggiornano automaticamente in background. Puoi anche forzarli con `claude update`.
+- **Repository apt:** Claude Code pubblica anche repository apt firmati. Con questo metodo gli aggiornamenti sono manuali. Per i comandi esatti, consulta la pagina ufficiale: https://code.claude.com/docs/en/setup
+- **Interfaccia grafica:** l'app Desktop permette di usare Claude Code senza terminale ed è disponibile anche per Linux.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+[English]
+
+# Guide: Installing Claude Code on Debian/Ubuntu and derivatives
+
+This guide covers **Claude Code**, the terminal-based assistant. For regular chat, just use claude.ai in your browser.
+
+## Requirements
+
+- Ubuntu 20.04+ or Debian 10+, 4 GB+ RAM, x64 or ARM64 processor, internet connection.
+- A Pro, Max, Team, Enterprise, or Console account is required. The free Claude.ai plan does not include Claude Code.
+
+## Steps
+
+**1. Update your system and install curl**
+```bash
+sudo apt update && sudo apt install -y curl
+```
+
+**2. Run the official installer**
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+**3. Make sure `~/.local/bin` is in your PATH**, where the installer creates the `claude` command. If the command isn't found:
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+**4. Verify the installation**
+```bash
+claude --version
+claude doctor
+```
+A working install prints a version number, and `claude doctor` runs a more detailed diagnostic.
+
+**5. Launch and log in**
+```bash
+cd /path/to/your/project
+claude
+```
+On first run, follow the browser prompts to log in.
+
+## Extras
+
+- **Stable channel:** `curl -fsSL https://claude.ai/install.sh | bash -s stable`
+- **Specific version:** `curl -fsSL https://claude.ai/install.sh | bash -s 2.1.89`
+- **Updates:** native installations update automatically in the background. You can also force an update with `claude update`.
+- **apt repository:** Claude Code also publishes signed apt repositories. With this method, updates are manual. For the exact commands, see the official page: https://code.claude.com/docs/en/setup
+- **Graphical interface:** the Desktop app lets you use Claude Code without the terminal and is also available for Linux.
